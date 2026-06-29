@@ -118,7 +118,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             city = (user_input.get(CONF_CITY) or "").strip()
             if city:
                 try:
-                    data = await self._get_json(f"{FALCON_BASE}/teryt-city", {"name": city})
+                    data = await self._get_json(f"{FALCON_BASE}/teryt-city", {"cityName": city})
                     if isinstance(data, list) and data:
                         if len(data) == 1:
                             c = data[0]
